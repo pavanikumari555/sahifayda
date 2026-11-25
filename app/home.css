@@ -233,3 +233,13 @@ html[lang=hi] .hp-heading h2,html[lang=hi] .hp-faq h2{line-height:1.45;letter-sp
   .hp-footer-grid{grid-template-columns:1fr 1fr;gap:24px}
   .hp-footer-brand{grid-column:1/-1}
 }
+
+/* Phone with ten calculators: compact one-line cards, short line hidden (it shows in the open panel) */
+@media(max-width:560px){
+  .hp-tool-card{flex-direction:row;align-items:center;gap:8px;padding:10px;border-radius:13px}
+  .hp-tool-icon{width:34px;height:34px;border-radius:10px}
+  .hp-tool-icon svg{width:18px;height:18px}
+  .hp-tool-card strong{font-size:13.5px;line-height:1.25}
+  .hp-tool-text{display:none}
+  .hp-tool-grid{gap:8px}
+}
