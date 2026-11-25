@@ -16,8 +16,8 @@ require.extensions['.js']=(module,filename)=>{
   module._compile(code,filename);
  }else original(module,filename);
 };
-const routes=['home-loan-calculator','emergency-fund','debt-trap-calculator','student-credit-cards','car-vs-uber','cashback-discount-calculator'];
-test('all twelve calculator pages render real controls, usage steps and valid links',()=>{
+const routes=['home-loan-calculator','emergency-fund','debt-trap-calculator','student-credit-cards','car-vs-uber','cashback-discount-calculator','loan-emi-calculator','sip-calculator','fd-rd-calculator','budget-planner'];
+test('all twenty calculator pages render real controls, usage steps and valid links',()=>{
  for(const language of ['en','hi'])for(const route of routes){
   const file=resolve('app',...(language==='hi'?['hi']:[]),route,'page.js');
   const Page=require(file).default;

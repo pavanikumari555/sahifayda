@@ -4,7 +4,7 @@ import {ArrowRight,RefreshCw} from 'lucide-react';
 import {siteSettingsDefaults,homeSections,homeTools} from '../../lib/site-settings.mjs';
 
 const sectionNames={services:'Service shortcuts (8 services)',tools:'Free calculators',guides:'Simple guides',partners:'Application options (partner links)',promise:'Our promise',faq:'Common questions'};
-const toolNames={home_loan:'Home loan or rent',emergency_fund:'Emergency fund',debt_trap:'Credit card bill',card_offers:'Card offers on shopping',student_cards:'First credit card',car_vs_uber:'Car or cab'};
+const toolNames={budget:'Monthly budget',loan_emi:'Loan EMI',sip:'SIP & savings goal',fd_rd:'FD & RD interest',home_loan:'Home loan or rent',emergency_fund:'Emergency fund',debt_trap:'Credit card bill',card_offers:'Card offers on shopping',student_cards:'First credit card',car_vs_uber:'Car or cab'};
 
 // Owner-only homepage controls. Saved settings apply on the next visitor page load.
 export default function SiteSettings({request,owner}){

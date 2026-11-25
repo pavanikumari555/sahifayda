@@ -32,7 +32,7 @@ test('emergency target uses the household total once and supports a custom buffe
  assert.equal(emergencyPlan(30000,50000,5000,'salaried',0),null);
 });
 test('every public calculator has bilingual methodology and links to an existing guide',()=>{
- assert.equal(toolRoutes.length,6);
+ assert.equal(toolRoutes.length,10);
  for(const route of toolRoutes)for(const language of ['en','hi']){
   const content=toolContent[route][language];assert.ok(content.method&&content.example&&content.limits);
   assert.ok(content.faq.length>=2);assert.ok(guideSlugs.includes(content.guide),'Broken guide: '+content.guide);

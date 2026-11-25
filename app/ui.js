@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight, ArrowUpRight, BadgeCheck, BookOpen, Car, CreditCard, GraduationCap, Home as HomeIcon, Landmark,
   LifeBuoy, LockKeyhole, Menu, MessageCircle, Moon, Scale, ShieldCheck, ShoppingBag, Megaphone,
-  Smartphone, Sparkles, Sun, TrendingUp, Wallet, Banknote, X, AlertTriangle, Share2, CheckCircle2
+  Smartphone, Sparkles, Calculator, PiggyBank, ChartPie, Sun, TrendingUp, Wallet, Banknote, X, AlertTriangle, Share2, CheckCircle2
 } from 'lucide-react';
 import SmartCardOfferCalculator from './SmartCardOfferCalculator';
 import CreditCardDebtTrapCalculator from './CreditCardDebtTrapCalculator';
@@ -11,6 +11,7 @@ import StudentCardFinder from './StudentCardFinder';
 import EmergencyFundCalculator from './EmergencyFundCalculator';
 import CarVsUberCalculator from './CarVsUberCalculator';
 import HomeLoanCalculator from './HomeLoanCalculator';
+import { LoanEmiCalculator, SipCalculator, FdRdCalculator, BudgetPlanner } from './DailyCalculators';
 import InstallApp from './install-app';
 import PartnerLinks from './partner-links';
 import SiaLive from './sia-live';
@@ -25,6 +26,18 @@ import './home.css';
 // Homepage calculators. Each has a one-line purpose and three plain steps shown above it.
 // Owners can hide any of them from the homepage in Admin → Homepage & design.
 const tools = [
+  { id: 'budget', icon: ChartPie, color: '#7c3aed', path: '/budget-planner/', Component: BudgetPlanner,
+    en: ['Monthly budget', 'Salary runs out early? See where it goes', ['Enter your monthly take-home income.', 'Add needs, EMIs and wants.', 'See your saving and what to change first.']],
+    hi: ['महीने का बजट', 'सैलरी जल्दी खत्म? देखें पैसा कहाँ गया', ['महीने की हाथ में आने वाली आय भरें।', 'ज़रूरतें, EMI और चाहतें भरें।', 'बचत देखें और पहले क्या बदलें, जानें।']] },
+  { id: 'loan_emi', icon: Calculator, color: '#03224a', path: '/loan-emi-calculator/', Component: LoanEmiCalculator,
+    en: ['Loan EMI', 'Personal, bike or phone loan: real cost', ['Enter the loan amount.', 'Add the interest rate, years and fee.', 'See the EMI, total interest and fee.']],
+    hi: ['लोन EMI', 'पर्सनल, बाइक या मोबाइल लोन: असली खर्च', ['लोन की रकम भरें।', 'ब्याज दर, साल और फ़ीस भरें।', 'EMI, कुल ब्याज और फ़ीस देखें।']] },
+  { id: 'sip', icon: TrendingUp, color: '#058c6f', path: '/sip-calculator/', Component: SipCalculator,
+    en: ['SIP & savings goal', 'What ₹500 or ₹5,000 a month can become', ['Enter what you can save each month.', 'Add a careful return and the years.', 'See the estimate, or the monthly need for a goal.']],
+    hi: ['SIP और बचत लक्ष्य', '₹500 या ₹5,000 महीना कितना बनेगा', ['हर महीने कितना बचा सकते हैं, भरें।', 'सावधान रिटर्न और साल भरें।', 'अनुमान देखें, या लक्ष्य के लिए मासिक रकम।']] },
+  { id: 'fd_rd', icon: PiggyBank, color: '#b7791f', path: '/fd-rd-calculator/', Component: FdRdCalculator,
+    en: ['FD & RD interest', 'Maturity amount of a bank deposit', ['Choose FD or RD.', 'Enter the amount, rate and months.', 'See the maturity amount and interest.']],
+    hi: ['FD और RD ब्याज', 'बैंक जमा पर मैच्योरिटी रकम', ['FD या RD चुनें।', 'रकम, दर और महीने भरें।', 'मैच्योरिटी रकम और ब्याज देखें।']] },
   { id: 'home_loan', icon: HomeIcon, color: '#5b5bd6', path: '/home-loan-calculator/', Component: HomeLoanCalculator,
     en: ['Home loan or rent?', 'EMI, total interest and buy vs rent', ['Enter the home price and your down payment.', 'Add the interest rate and loan years.', 'See your EMI, total cost and when buying beats renting.']],
     hi: ['घर खरीदें या किराया?', 'EMI, कुल ब्याज और खरीद बनाम किराया', ['घर की कीमत और डाउन पेमेंट भरें।', 'ब्याज दर और लोन के साल भरें।', 'EMI, कुल खर्च और कब खरीदना किराये से बेहतर है, देखें।']] },
