@@ -1,8 +1,9 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';
+import {test,mock,after} from 'node:test';import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';import {stripTypeScriptTypes} from 'node:module';import {runInNewContext} from 'node:vm';
 import {catalog,currentProduct,productPath,mentionedProductIds} from '../supabase/functions/_shared/reviewed-products.mjs';
 import {costLabels} from '../supabase/functions/_shared/product-details.mjs';
 import {advisorReply} from '../lib/sia-advisor.mjs';import {matchesProductPartner,partnerDestination} from '../lib/partners.mjs';
+mock.timers.enable({apis:['Date'],now:new Date('2026-11-20T12:00:00Z')});after(()=>mock.timers.reset());
 const now=new Date('2026-10-28T12:00:00Z'),reply=(q,p=null)=>advisorReply(q,p,'hi',now);
 const partner={id:'11111111-1111-4111-8111-111111111111',product_key:'flattrade',category:'demat',kind:'referral',state:'active',promotion_approved:true,reviewed_on:'2026-10-28',expires_at:null,destination_url:'https://flattrade.in/open?ref=synthetic',terms_url:'https://flattrade.in/charges/'};
 
